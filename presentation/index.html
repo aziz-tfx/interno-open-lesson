@@ -83,6 +83,17 @@ ul{list-style:none}
 .s-title .meta{margin-top:auto;display:flex;gap:44px;font-size:22px;color:var(--muted-d)}
 .s-title .meta b{color:var(--cream);font-weight:700}
 
+/* О школе */
+.s-about .card{padding:26px 30px}
+.s-about .big{font-size:80px}
+.s-about .card p{font-size:20px}
+.about-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+.about-row h3{font:700 26px var(--display);text-transform:uppercase;margin-bottom:12px;color:var(--lime)}
+.addr li{font-size:21px;padding:9px 0;border-bottom:1px solid var(--line-d);color:var(--muted-d)}
+.addr b{display:inline-block;width:150px;color:var(--cream);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips li{font-size:19px;padding:9px 16px;border:1px solid var(--line-d);border-radius:999px}
+
 /* 2. Спикер */
 .s-mentor{display:grid;grid-template-columns:520px 1fr;gap:80px;padding-top:0;padding-bottom:0}
 .s-mentor .photo{height:900px;width:100%;object-fit:cover;object-position:top}
@@ -212,6 +223,34 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
   </section>
 
   <!-- 2 -->
+  <section class="slide v s-about" aria-label="О школе">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">О школе</span>
+    <h2 class="h2">INTERNO School</h2>
+    <p class="lead muted" style="margin:-20px 0 40px;max-width:none">Школа дизайна интерьера №1 в Узбекистане. Учим офлайн с 2018 года.</p>
+    <div class="cols c4">
+      <div class="card"><div class="big">8</div><p>лет на рынке · с 2018 года</p></div>
+      <div class="card"><div class="big">2400+</div><p>выпускников — крупнейшая школа дизайна в Узбекистане</p></div>
+      <div class="card"><div class="big">60%</div><p>выпускников работают в профессии</p></div>
+      <div class="card"><div class="big">3</div><p>города — Ташкент, Самарканд, Фергана</p></div>
+    </div>
+    <div class="about-row">
+      <div>
+        <h3>Где мы учим</h3>
+        <ul class="addr">
+          <li><b>Ташкент</b>ул. Хирмонтепа, 34Б · м. Буюк Ипак Йули</li>
+          <li><b>Самарканд</b>ул. Давлатабад</li>
+          <li><b>Фергана</b>ул. Комус, 40</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Другие направления школы</h3>
+        <ul class="chips"><li>Архитектура</li><li>Графический дизайн</li><li>Видеомонтаж</li><li>Data-аналитика</li><li>Искусственный интеллект</li><li>Бухгалтерия</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
   <section class="slide s-mentor" aria-label="Спикер">
     <img class="photo" src="../mentor-asad.jpg" alt="Асад Халимов" />
     <div class="txt">
@@ -228,7 +267,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </div>
   </section>
 
-  <!-- 3 -->
+  <!-- 4 -->
   <section class="slide v light" aria-label="План урока">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">План на сегодня · 60 минут</span>
@@ -242,7 +281,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </ol>
   </section>
 
-  <!-- 4 -->
+  <!-- 5 -->
   <section class="slide v" aria-label="Профессия">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">Профессия</span>
@@ -258,7 +297,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     <p class="lead muted" style="margin-top:44px">Это логика и инструменты, а не рисование от руки.</p>
   </section>
 
-  <!-- 5 -->
+  <!-- 6 -->
   <section class="slide v light" aria-label="Страхи">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">«Это не для меня»</span>
@@ -270,7 +309,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </div>
   </section>
 
-  <!-- 6 -->
+  <!-- 7 -->
   <section class="slide v light" aria-label="Доходы">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">Рынок 2026</span>
@@ -286,7 +325,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     <p class="src muted">Данные: вакансии HeadHunter UZ, Glassdoor и Upwork, апрель 2026. В месяц.</p>
   </section>
 
-  <!-- 7 -->
+  <!-- 8 -->
   <section class="slide v" aria-label="Revit: интерфейс">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">Практика · шаг 1</span>
@@ -301,7 +340,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </ul>
   </section>
 
-  <!-- 8 -->
+  <!-- 9 -->
   <section class="slide v light" aria-label="Revit: планировка">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">Практика · шаг 2</span>
@@ -318,7 +357,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </div>
   </section>
 
-  <!-- 9 -->
+  <!-- 10 -->
   <section class="slide" aria-label="Работы выпускников">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">Портфолио</span>
@@ -332,7 +371,7 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </div>
   </section>
 
-  <!-- 10 -->
+  <!-- 11 -->
   <section class="slide s-orders" aria-label="Первый заказ">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <div>
@@ -356,31 +395,18 @@ body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
     </div>
   </section>
 
-  <!-- 11 -->
+  <!-- 12 -->
   <section class="slide v light course" aria-label="Основной курс">
     <img class="brand" src="../logo-ru.svg" alt="" />
     <span class="tag">Следующий шаг</span>
     <h2 class="h2">Основной курс<br/>«Дизайн интерьера»</h2>
     <div class="cols c4">
-      <div class="card"><div class="big">6</div><h3>месяцев</h3><p class="muted">от нуля до первого заказа</p></div>
-      <div class="card"><div class="big">2×2</div><h3>часа в неделю</h3><p class="muted">офлайн, в группе с куратором</p></div>
+      <div class="card"><div class="big">4</div><h3>месяца</h3><p class="muted">от нуля до первого заказа</p></div>
+      <div class="card"><div class="big">3×2</div><h3>раза в неделю</h3><p class="muted">уроки по 2 часа, офлайн в группе с куратором</p></div>
       <div class="card"><div class="big">QR</div><h3>сертификат</h3><p class="muted">проверяется на нашем сайте</p></div>
       <div class="card"><div class="big">3</div><h3>города</h3><p class="muted">Ташкент, Самарканд, Фергана</p></div>
     </div>
     <p class="lead muted" style="margin-top:40px">Карьерный центр помогает собрать портфолио и найти первых клиентов. Стоимость и рассрочка зависят от формата и города — куратор расскажет после урока.</p>
-  </section>
-
-  <!-- 12 -->
-  <section class="slide v" aria-label="Почему INTERNO">
-    <img class="brand" src="../logo-ru.svg" alt="" />
-    <span class="tag">О школе</span>
-    <h2 class="h2">Почему INTERNO</h2>
-    <div class="cols c4">
-      <div class="card"><div class="big">8</div><p>лет на рынке · с 2018 года</p></div>
-      <div class="card"><div class="big">2400+</div><p>выпускников — крупнейшая школа дизайна в Узбекистане</p></div>
-      <div class="card"><div class="big">60%</div><p>выпускников работают в профессии</p></div>
-      <div class="card"><div class="big">3</div><p>города — Ташкент, Самарканд, Фергана</p></div>
-    </div>
   </section>
 
   <!-- 13 -->
