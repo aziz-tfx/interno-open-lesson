@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Открытый урок · Дизайн интерьера · INTERNO School</title>
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#0A090D" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --ink:#0A090D;--ink-2:#121117;--ink-3:#1A1820;
+  --paper:#EEE9E1;--cream:#F3EEE6;
+  --violet:#5B2BE0;--violet-deep:#24183F;--lime:#D6F23B;
+  --muted-d:#9C99A6;--muted-l:#5E5A55;
+  --line-d:rgba(255,255,255,.12);--line-l:rgba(10,9,13,.14);
+  --display:'Oswald',sans-serif;--body:'Manrope',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:var(--body);color:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+ul{list-style:none}
+
+/* Сцена 1600×900, масштабируется под окно через --k */
+.viewport{position:fixed;inset:0;display:grid;place-items:center}
+.deck{position:relative;width:1600px;height:900px;transform:scale(var(--k,1));flex:none}
+.slide{
+  position:absolute;inset:0;padding:88px 104px;overflow:hidden;
+  opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;
+  background:var(--ink);color:var(--cream);
+}
+.slide.active{opacity:1;visibility:visible}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.v{display:flex;flex-direction:column;justify-content:center}
+.slide.v>.tag{align-self:flex-start}
+
+/* типографика */
+.tag{
+  display:inline-block;background:var(--violet);color:#fff;
+  font:600 18px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;
+  padding:10px 16px;border-radius:8px;margin-bottom:28px;
+}
+.h1,.h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-height:.96}
+.h1{font-size:118px}
+.h2{font-size:76px;margin-bottom:44px}
+.mark{background:var(--lime);color:var(--ink);padding:0 .14em;font-style:normal}
+.lead{font-size:30px;line-height:1.4;max-width:1000px}
+.muted{color:var(--muted-d)}
+.light .muted{color:var(--muted-l)}
+.src{position:absolute;left:104px;bottom:44px;font-size:18px}
+
+/* служебные элементы каждого слайда */
+.brand{position:absolute;top:40px;right:104px;height:34px;opacity:.9}
+.light .brand{filter:invert(1)}
+
+/* сетки и карточки */
+.cols{display:grid;gap:28px}
+.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--ink-3);border:1px solid var(--line-d);border-radius:18px;padding:34px}
+.light .card{background:#F8F5F0;border-color:var(--line-l)}
+.card h3{font:700 30px/1.1 var(--display);text-transform:uppercase;margin-bottom:14px}
+.card p{font-size:22px;line-height:1.45}
+.num{
+  display:inline-grid;place-items:center;width:56px;height:56px;flex:none;
+  background:var(--lime);color:var(--ink);font:700 28px var(--display);border-radius:6px;
+}
+.big{font:700 96px/1 var(--display);color:var(--lime);margin-bottom:12px}
+.light .big{color:var(--violet)}
+
+/* 1. Титул */
+.s-title{padding:0}
+.s-title .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.s-title .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,13,.95) 0%,rgba(10,9,13,.7) 55%,rgba(10,9,13,.2) 100%)}
+.s-title .in{position:relative;padding:88px 104px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.s-title .logo{height:64px;width:auto;align-self:flex-start;margin-bottom:auto}
+.s-title .h1{margin:26px 0 34px;line-height:1.04}
+.s-title .h1 .mark{display:inline-block;margin-top:10px;line-height:1.05}
+.s-title .meta{margin-top:auto;display:flex;gap:44px;font-size:22px;color:var(--muted-d)}
+.s-title .meta b{color:var(--cream);font-weight:700}
+
+/* 2. Спикер */
+.s-mentor{display:grid;grid-template-columns:520px 1fr;gap:80px;padding-top:0;padding-bottom:0}
+.s-mentor .photo{height:900px;width:100%;object-fit:cover;object-position:top}
+.s-mentor .txt{padding:110px 0 80px;display:flex;flex-direction:column}
+.s-mentor .role{font-size:26px;margin:-26px 0 34px}
+.facts li{display:flex;gap:18px;align-items:baseline;font-size:25px;line-height:1.4;padding:12px 0;border-top:1px solid var(--line-d)}
+.facts li::before{content:"";width:12px;height:12px;background:var(--lime);flex:none;transform:translateY(-3px)}
+.quote{margin-top:auto;font-size:23px;line-height:1.5;border-left:4px solid var(--violet);padding-left:24px;color:var(--muted-d)}
+
+/* 3. План урока */
+.timeline{display:grid;gap:14px}
+.timeline li{display:grid;grid-template-columns:56px 1fr;gap:28px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line-l)}
+.timeline h3{font:700 32px/1.1 var(--display);text-transform:uppercase}
+.timeline p{font-size:22px;margin-top:4px}
+.note{margin-top:30px;font-size:22px;background:var(--lime);color:var(--ink);display:inline-block;padding:14px 20px;border-radius:10px}
+
+/* 4. Чем занимается дизайнер */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.flow .card{padding:28px 22px;min-height:330px;display:flex;flex-direction:column}
+.flow h3{font-size:27px;margin:26px 0 12px}
+.flow p{font-size:19px}
+
+/* 5. Страхи */
+.fear .card{display:flex;flex-direction:column;min-height:430px}
+.fear .q{font:600 30px/1.25 var(--body);margin-bottom:auto}
+.fear .a{font-size:22px;line-height:1.45;color:var(--muted-d)}
+
+/* 6. Доходы */
+.sal{width:100%;border-collapse:collapse;font-size:28px}
+.sal th,.sal td{text-align:left;padding:24px 20px;border-bottom:1px solid var(--line-l)}
+.sal th{font:600 20px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted-l)}
+.sal td:first-child{font:700 38px var(--display);text-transform:uppercase}
+.sal td small{display:block;font:500 20px var(--body);color:var(--muted-l);text-transform:none;margin-top:4px}
+.sal td b{font:700 44px var(--display)}
+.sal tr.hl td b{color:var(--violet)}
+
+/* 7. Revit — интерфейс */
+.ui{display:grid;grid-template-columns:1fr 1fr;gap:20px 56px}
+.ui li{display:flex;gap:22px;align-items:flex-start}
+.ui h3{font:700 28px/1.1 var(--display);text-transform:uppercase;margin-bottom:6px}
+.ui p{font-size:21px;line-height:1.4;color:var(--muted-d)}
+
+/* 8. Практика — шаги */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.steps .card{padding:28px;min-height:250px}
+.steps h3{font-size:26px;margin:22px 0 10px}
+.steps p{font-size:19px}
+.steps code{font:600 17px ui-monospace,Menlo,monospace;background:rgba(10,9,13,.08);padding:2px 7px;border-radius:5px}
+
+/* 9. Работы */
+.gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:290px 290px;gap:16px}
+.gallery figure{position:relative;border-radius:14px;overflow:hidden;background:var(--ink-3)}
+.gallery figure:first-child{grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;right:12px;font-size:16px;background:rgba(10,9,13,.72);padding:8px 12px;border-radius:8px}
+
+/* 10. Первый заказ */
+.s-orders{display:grid;grid-template-columns:1.05fr 1fr;gap:64px}
+.cases li{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line-d)}
+.cases b{font:700 52px/1 var(--display);color:var(--lime)}
+.cases span{font-size:22px;line-height:1.4}
+.cases em{display:block;font-style:normal;color:var(--muted-d);font-size:18px;margin-top:4px}
+.where li{font-size:24px;line-height:1.4;padding:14px 0 14px 40px;position:relative;border-bottom:1px solid var(--line-d)}
+.where li::before{content:"→";position:absolute;left:0;color:var(--lime);font-weight:800}
+
+/* 11. Основной курс */
+.course .card{min-height:250px}
+.course .big{font-size:84px}
+
+/* 13. Подарки */
+.gifts .card{display:flex;flex-direction:column;min-height:420px}
+.gifts .lbl{font:600 18px var(--body);letter-spacing:.1em;color:var(--lime);margin-bottom:22px}
+.gifts h3{font-size:34px;line-height:1.1}
+.gifts p{margin-top:auto;color:var(--muted-d)}
+.gifts .card.hot{background:var(--violet);border-color:var(--violet)}
+.gifts .card.hot p{color:#fff}
+
+/* 14. Финал */
+.s-final{display:flex;flex-direction:column;justify-content:center}
+.s-final .h1{font-size:150px;margin-bottom:40px}
+.contacts{display:flex;gap:56px;font-size:28px;margin-top:56px}
+.contacts span{display:block;font-size:17px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-d);margin-bottom:6px}
+
+/* интерфейс просмотра */
+.bar{position:fixed;left:0;bottom:0;height:4px;background:var(--lime);transition:width .3s ease;z-index:5}
+.nav{position:fixed;right:18px;bottom:16px;display:flex;gap:8px;z-index:6;opacity:.25;transition:opacity .2s}
+.nav:hover,body.touched .nav{opacity:1}
+.nav button{
+  width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.2);
+  background:rgba(18,17,23,.85);color:#fff;font:600 18px var(--body);cursor:pointer;
+}
+.nav .count{align-self:center;padding:0 10px;font:500 16px var(--display);letter-spacing:.1em;color:#fff;background:rgba(18,17,23,.85);border-radius:10px;line-height:44px}
+.nav button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+body.chrome-hidden .nav,body.chrome-hidden .bar{display:none}
+
+@media print{
+  @page{size:1600px 900px;margin:0}
+  html,body{overflow:visible;background:none}
+  .viewport{position:static;display:block}
+  .deck{transform:none!important;width:1600px;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;width:1600px;height:900px;break-after:page;transition:none}
+  .nav,.bar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="viewport">
+<main class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide s-title" aria-label="Титул">
+    <img class="bg" src="../hero/interior-d.jpg" alt="" />
+    <div class="shade"></div>
+    <div class="in">
+      <img class="logo" src="../logo-ru.svg" alt="INTERNO School" />
+      <div>
+        <span class="tag">Бесплатный открытый урок</span>
+        <h1 class="h1">Попробуйте профессию<br/>дизайнера интерьера<br/><em class="mark">за 1 вечер</em></h1>
+        <p class="lead">За 60 минут соберём планировку квартиры в Revit — и разберёмся, подходит ли вам эта профессия.</p>
+      </div>
+      <div class="meta">
+        <div><b>60 минут</b> · практика + Q&amp;A</div>
+        <div><b>Спикер:</b> Асад Халимов</div>
+        <div><b>2400+</b> выпускников с 2018 года</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="slide s-mentor" aria-label="Спикер">
+    <img class="photo" src="../mentor-asad.jpg" alt="Асад Халимов" />
+    <div class="txt">
+      <span class="tag" style="align-self:flex-start">Ведёт урок</span>
+      <h2 class="h2">Асад Халимов</h2>
+      <p class="role muted">Старший куратор курса «Дизайн интерьера» в INTERNO School</p>
+      <ul class="facts">
+        <li>7+ лет практики в дизайне жилых и коммерческих интерьеров</li>
+        <li>120+ реализованных проектов в Ташкенте, Самарканде, Алматы</li>
+        <li>Обучил 800+ студентов — 60% работают в профессии</li>
+        <li>Эксперт по Revit и AutoCAD</li>
+      </ul>
+      <p class="quote">«Моя задача — за час показать вам реальную работу дизайнера. Если зацепит — будем учиться. Если нет — у вас останется первый проект в Revit и понимание, куда двигаться дальше.»</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="slide v light" aria-label="План урока">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">План на сегодня · 60 минут</span>
+    <h2 class="h2">Что мы успеем за час</h2>
+    <ol class="timeline">
+      <li><span class="num">1</span><div><h3>Знакомство и обзор профессии</h3><p class="muted">Рынок Узбекистана в 2026: куда идёт спрос и сколько платят</p></div></li>
+      <li><span class="num">2</span><div><h3>Установка Revit и обзор интерфейса</h3><p class="muted">На своём ноутбуке или на нашем компьютере</p></div></li>
+      <li><span class="num">3</span><div><h3>Планировка квартиры с нуля</h3><p class="muted">Делаем вместе, шаг за шагом. Готовый файл — в ваше портфолио</p></div></li>
+      <li><span class="num">4</span><div><h3>Сколько ждать первого заказа</h3><p class="muted">Где искать клиентов и с чего начинать новичку</p></div></li>
+      <li><span class="num">5</span><div><h3>Q&amp;A — любые вопросы</h3><p class="muted">Лично или через Zoom</p></div></li>
+    </ol>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide v" aria-label="Профессия">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Профессия</span>
+    <h2 class="h2">Чем занимается<br/>дизайнер интерьера</h2>
+    <div class="flow">
+      <div class="card"><span class="num">1</span><h3>Бриф и замер</h3><p class="muted">Узнаёт, как живёт клиент, и снимает размеры помещения на объекте</p></div>
+      <div class="card"><span class="num">2</span><h3>Планировка</h3><p class="muted">Зонирует пространство, расставляет мебель и сантехнику</p></div>
+      <div class="card"><span class="num">3</span><h3>Концепция</h3><p class="muted">Стиль, палитра, материалы, свет — мудборды и референсы</p></div>
+      <div class="card"><span class="num">4</span><h3>3D-визуализация</h3><p class="muted">Показывает клиенту, как будет выглядеть интерьер</p></div>
+      <div class="card"><span class="num">5</span><h3>Рабочие чертежи</h3><p class="muted">Комплект для строителей: стены, электрика, потолки, раскладка плитки</p></div>
+      <div class="card"><span class="num">6</span><h3>Сопровождение</h3><p class="muted">Контролирует ремонт и комплектацию до готового результата</p></div>
+    </div>
+    <p class="lead muted" style="margin-top:44px">Это логика и инструменты, а не рисование от руки.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide v light" aria-label="Страхи">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">«Это не для меня»</span>
+    <h2 class="h2">3 страха, которые<br/>останавливают 90% людей</h2>
+    <div class="cols c3 fear">
+      <div class="card"><p class="q">«У меня нет художественного образования»</p><div class="big">78%</div><p class="a">наших выпускников пришли без художки</p></div>
+      <div class="card"><p class="q">«Я не разбираюсь в программах»</p><div class="big">1 час</div><p class="a">и у вас будет первый проект в Revit — сегодня, на этом уроке</p></div>
+      <div class="card"><p class="q">«Уже не мой возраст»</p><div class="big">51</div><p class="a">год самой старшей выпускнице — она зарабатывает $1200 в месяц</p></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide v light" aria-label="Доходы">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Рынок 2026</span>
+    <h2 class="h2">Сколько зарабатывает дизайнер</h2>
+    <table class="sal">
+      <thead><tr><th>Уровень</th><th>В Узбекистане</th><th>Удалёнка / зарубеж</th></tr></thead>
+      <tbody>
+        <tr><td>Junior<small>0–6 месяцев</small></td><td><b>$400–700</b></td><td><b>$600–1200</b></td></tr>
+        <tr class="hl"><td>Middle<small>6–18 месяцев</small></td><td><b>$800–1500</b></td><td><b>$1500–2500</b></td></tr>
+        <tr><td>Senior<small>1.5+ лет</small></td><td><b>$1500–3000+</b></td><td><b>$3000–6000+</b></td></tr>
+      </tbody>
+    </table>
+    <p class="src muted">Данные: вакансии HeadHunter UZ, Glassdoor и Upwork, апрель 2026. В месяц.</p>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide v" aria-label="Revit: интерфейс">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Практика · шаг 1</span>
+    <h2 class="h2">Revit: ориентируемся<br/>в интерфейсе</h2>
+    <ul class="ui">
+      <li><span class="num">1</span><div><h3>Лента</h3><p>Вкладки с инструментами: «Архитектура» — стены, двери, окна; «Аннотации» — размеры и подписи</p></div></li>
+      <li><span class="num">2</span><div><h3>Диспетчер проекта</h3><p>Все виды проекта: планы этажей, фасады, 3D, листы для печати</p></div></li>
+      <li><span class="num">3</span><div><h3>Свойства</h3><p>Параметры выбранного элемента: тип стены, высота, материал</p></div></li>
+      <li><span class="num">4</span><div><h3>Рабочая область</h3><p>Здесь чертим. Колесо мыши — масштаб, зажатое колесо — перемещение</p></div></li>
+      <li><span class="num">5</span><div><h3>Панель вида</h3><p>Масштаб, уровень детализации и стиль отображения внизу окна</p></div></li>
+      <li><span class="num">6</span><div><h3>Одна модель — все виды</h3><p>Меняете стену на плане — она меняется в 3D и на разрезах автоматически</p></div></li>
+    </ul>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide v light" aria-label="Revit: планировка">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Практика · шаг 2</span>
+    <h2 class="h2">Собираем планировку квартиры</h2>
+    <div class="steps">
+      <div class="card"><span class="num">1</span><h3>Новый проект</h3><p class="muted">Шаблон «Архитектурный», единицы — миллиметры</p></div>
+      <div class="card"><span class="num">2</span><h3>Наружные стены</h3><p class="muted">Инструмент «Стена», задаём толщину и обводим контур квартиры</p></div>
+      <div class="card"><span class="num">3</span><h3>Перегородки</h3><p class="muted">Делим на комнаты: кухня, спальня, санузел, коридор</p></div>
+      <div class="card"><span class="num">4</span><h3>Двери и окна</h3><p class="muted">Ставим из библиотеки семейств прямо в стены</p></div>
+      <div class="card"><span class="num">5</span><h3>Помещения</h3><p class="muted">Инструмент «Помещение» — названия и площади считаются сами</p></div>
+      <div class="card"><span class="num">6</span><h3>Мебель</h3><p class="muted">Расставляем кровать, диван, кухню и сантехнику</p></div>
+      <div class="card"><span class="num">7</span><h3>Размеры</h3><p class="muted">Проставляем размеры для строителей и проверяем проходы</p></div>
+      <div class="card"><span class="num">8</span><h3>3D и экспорт</h3><p class="muted">Смотрим квартиру в 3D и сохраняем файл в портфолио</p></div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide" aria-label="Работы выпускников">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Портфолио</span>
+    <h2 class="h2" style="margin-bottom:30px">Так выглядят работы на 4-м месяце</h2>
+    <div class="gallery">
+      <figure><img src="../works/work-1.jpg" alt="" loading="lazy" /><figcaption>Алёна Е. · гостиная-неоклассика · Ташкент</figcaption></figure>
+      <figure><img src="../works/work-6.jpg" alt="" loading="lazy" /><figcaption>Анелия М. · ТВ-зона · Самарканд</figcaption></figure>
+      <figure><img src="../works/work-10.jpg" alt="" loading="lazy" /><figcaption>Дилноза К. · кухня · Наманган</figcaption></figure>
+      <figure><img src="../works/work-4.jpg" alt="" loading="lazy" /><figcaption>Регина К. · спальня · Фергана</figcaption></figure>
+      <figure><img src="../works/work-17.jpg" alt="" loading="lazy" /><figcaption>Нодира А. · ванная · Ташкент</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide s-orders" aria-label="Первый заказ">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <div>
+      <span class="tag">Первые деньги</span>
+      <h2 class="h2">Сколько ждать<br/>первого заказа</h2>
+      <ul class="cases">
+        <li><b>$500</b><span>Джамшид — ещё во время учёбы<em>куратор помог найти клиента</em></span></li>
+        <li><b>$1000</b><span>Раджони — первый клиент<em>сразу после стажировки в студии</em></span></li>
+        <li><b>~$1000</b><span>Саня — за 3 месяца после курса<em>несколько клиентов, средний чек $200</em></span></li>
+      </ul>
+    </div>
+    <div style="padding-top:120px">
+      <h3 class="h2" style="font-size:44px;margin-bottom:20px">Где искать клиентов</h3>
+      <ul class="where">
+        <li>Instagram с портфолио: учебные проекты — уже кейсы</li>
+        <li>Знакомые и сарафанное радио — первые заказы чаще всего отсюда</li>
+        <li>Стажировка в студии — опыт и реальные объекты</li>
+        <li>Фриланс-площадки и удалённые заказы</li>
+        <li>Карьерный центр INTERNO — помогает с портфолио и первыми клиентами</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide v light course" aria-label="Основной курс">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Следующий шаг</span>
+    <h2 class="h2">Основной курс<br/>«Дизайн интерьера»</h2>
+    <div class="cols c4">
+      <div class="card"><div class="big">6</div><h3>месяцев</h3><p class="muted">от нуля до первого заказа</p></div>
+      <div class="card"><div class="big">2×2</div><h3>часа в неделю</h3><p class="muted">офлайн, в группе с куратором</p></div>
+      <div class="card"><div class="big">QR</div><h3>сертификат</h3><p class="muted">проверяется на нашем сайте</p></div>
+      <div class="card"><div class="big">3</div><h3>города</h3><p class="muted">Ташкент, Самарканд, Фергана</p></div>
+    </div>
+    <p class="lead muted" style="margin-top:40px">Карьерный центр помогает собрать портфолио и найти первых клиентов. Стоимость и рассрочка зависят от формата и города — куратор расскажет после урока.</p>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide v" aria-label="Почему INTERNO">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">О школе</span>
+    <h2 class="h2">Почему INTERNO</h2>
+    <div class="cols c4">
+      <div class="card"><div class="big">8</div><p>лет на рынке · с 2018 года</p></div>
+      <div class="card"><div class="big">2400+</div><p>выпускников — крупнейшая школа дизайна в Узбекистане</p></div>
+      <div class="card"><div class="big">60%</div><p>выпускников работают в профессии</p></div>
+      <div class="card"><div class="big">3</div><p>города — Ташкент, Самарканд, Фергана</p></div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide v gifts" aria-label="Подарки">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag">Всем участникам</span>
+    <h2 class="h2">3 подарка за сегодня</h2>
+    <div class="cols c3">
+      <div class="card"><span class="lbl">ПОДАРОК 1</span><h3>PDF-гайд «Путеводитель по профессии дизайнера интерьера в Узбекистане 2026»</h3><p>32 страницы: рынок, инструменты, цены, портфолио</p></div>
+      <div class="card"><span class="lbl">ПОДАРОК 2</span><h3>Чек-лист «Как найти первых 5 клиентов за 30 дней»</h3><p>12 шагов от профиля в Instagram до подписания договора</p></div>
+      <div class="card hot"><span class="lbl">ПОДАРОК 3</span><h3>Скидка 20% на основной курс</h3><p>Промокод действует 7 дней после открытого урока</p></div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide s-final" aria-label="Вопросы">
+    <img class="brand" src="../logo-ru.svg" alt="" />
+    <span class="tag" style="align-self:flex-start">Q&amp;A</span>
+    <h2 class="h1">Ваши <em class="mark">вопросы</em></h2>
+    <p class="lead muted">Спрашивайте всё: о профессии, курсе, расписании и рассрочке.</p>
+    <div class="contacts">
+      <div><span>Телефон</span>+998 78 113 18 08</div>
+      <div><span>Telegram</span>@interno_school</div>
+      <div><span>Instagram</span>@interno.school</div>
+      <div><span>Сайт</span>interior.internoedu.uz</div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<div class="bar" id="bar"></div>
+<div class="nav" aria-label="Навигация">
+  <button id="prev" aria-label="Предыдущий слайд">←</button>
+  <span class="count" id="count"></span>
+  <button id="fs" aria-label="Во весь экран">⛶</button>
+  <button id="next" aria-label="Следующий слайд">→</button>
+</div>
+
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var bar=document.getElementById('bar');
+  var n=slides.length, cur=0;
+
+  function fit(){
+    var k=Math.min(innerWidth/1600,innerHeight/900);
+    deck.style.setProperty('--k',k);
+  }
+  function go(i){
+    cur=Math.max(0,Math.min(n-1,i));
+    slides.forEach(function(s,j){s.classList.toggle('active',j===cur);s.setAttribute('aria-hidden',j!==cur)});
+    bar.style.width=((cur+1)/n*100)+'%';
+    document.getElementById('count').textContent=(cur+1)+' / '+n;
+    if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+  }
+  function fromHash(){var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1)}
+  function fullscreen(){
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+  }
+
+  addEventListener('resize',fit);
+  addEventListener('hashchange',fromHash);
+  addEventListener('keydown',function(e){
+    var k=e.key;
+    if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].indexOf(k)>-1){e.preventDefault();go(cur+1)}
+    else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].indexOf(k)>-1){e.preventDefault();go(cur-1)}
+    else if(k==='Home')go(0);
+    else if(k==='End')go(n-1);
+    else if(k==='f'||k==='F'||k==='а'||k==='А')fullscreen();
+    else if(k==='h'||k==='H'||k==='р'||k==='Р')document.body.classList.toggle('chrome-hidden');
+  });
+  document.getElementById('prev').onclick=function(e){e.stopPropagation();go(cur-1)};
+  document.getElementById('next').onclick=function(e){e.stopPropagation();go(cur+1)};
+  document.getElementById('fs').onclick=function(e){e.stopPropagation();fullscreen()};
+  document.querySelector('.viewport').addEventListener('click',function(e){
+    go(e.clientX>innerWidth*0.33?cur+1:cur-1);
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX;document.body.classList.add('touched')},{passive:true});
+  addEventListener('touchend',function(e){
+    if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;
+    if(Math.abs(dx)>40){e.preventDefault();go(dx<0?cur+1:cur-1)}
+  });
+
+  fit();fromHash();
+})();
+</script>
+</body>
+</html>
